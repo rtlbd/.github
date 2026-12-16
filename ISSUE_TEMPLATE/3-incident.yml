@@ -23,7 +23,7 @@ body:
       label: Affected servers / regions
       description: Hostnames, VPS providers or regions, one per line.
       placeholder: |
-        vps-sg-01 (Singapore)
+        server-01
         all edge nodes
     validations:
       required: true

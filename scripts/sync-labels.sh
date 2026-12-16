@@ -9,15 +9,14 @@
 #   scripts/sync-labels.sh --apply          # actually create/update labels
 #   scripts/sync-labels.sh --apply repo1 repo2  # only the named repos
 #
-# Repos are discovered at runtime with `gh repo list` (non-archived, non-fork,
-# excluding .github). No repo names are stored in this public repo.
+# Repos are listed at runtime with `gh repo list` (non-archived, non-fork,
+# excluding .github).
 #
 # Options:
 #   --dry-run       Print commands without running them (default).
 #   --apply         Run the commands. Requires an authenticated `gh`.
 #   --owner NAME    GitHub owner (default: rtlbd).
 #   --repos-file F  Read repo names from F (one per line) instead of `gh repo list`.
-#                   Keep such a file outside this repo, or name it repos.local.txt (gitignored).
 #   -h, --help      Show this help.
 #
 # `gh label create --force` updates the color/description of labels that
@@ -30,7 +29,7 @@ DRY_RUN=1
 SELECTED=()
 REPOS_FILE=""
 
-usage() { sed -n '2,26p' "$0" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '2,23p' "$0" | sed 's/^# \{0,1\}//'; }
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -45,7 +44,6 @@ while [[ $# -gt 0 ]]; do
   shift
 done
 
-# Repo list is never stored in this (public) repo, so private repo names stay private.
 # Priority: names on the command line > --repos-file > live list from `gh`.
 if [[ ${#SELECTED[@]} -gt 0 ]]; then
   REPOS=("${SELECTED[@]}")
