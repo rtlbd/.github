@@ -1,0 +1,23 @@
+# Labels used by the default issue forms in ISSUE_TEMPLATE/.
+# Synced to every repo by scripts/sync-labels.sh (issue forms silently skip labels that don't exist).
+# Keep every value double-quoted: the sync script reads this file without a YAML library.
+
+- name: "bug"
+  color: "d73a4a"
+  description: "Something isn't working"
+
+- name: "enhancement"
+  color: "a2eeef"
+  description: "New feature or request"
+
+- name: "incident"
+  color: "b60205"
+  description: "Production outage or degradation"
+
+- name: "priority:high"
+  color: "d93f0b"
+  description: "Needs attention as soon as possible"
+
+- name: "task"
+  color: "1d76db"
+  description: "Planned work, chore or follow-up"
