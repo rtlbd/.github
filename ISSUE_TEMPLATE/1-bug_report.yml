@@ -1,0 +1,99 @@
+name: Bug report
+description: Something is broken or behaves differently than it should.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill in as much as you can. Bugs with clear steps to reproduce get fixed sooner.
+        Don't paste secrets, tokens, passwords or private keys in logs or config.
+
+  - type: input
+    id: service
+    attributes:
+      label: Service
+      description: Leave blank if it's this repository. Otherwise name the affected service.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - backend
+        - frontend
+        - CLI
+        - deploy/infra
+        - docs
+        - other
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit SHA
+      description: Release tag, Docker image tag, or `git rev-parse --short HEAD`.
+      placeholder: "v1.4.2 / ghcr.io/rtlbd/service:sha-abc1234"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      options:
+        - production
+        - staging
+        - development
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Deploy with `docker compose up -d`
+        2. Send request `curl ...`
+        3. See error
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Relevant output, for example from `docker compose logs --tail=200 <service>`.
+      render: shell
+
+  - type: textarea
+    id: server-info
+    attributes:
+      label: Server / OS info
+      description: Optional. Distro, kernel, Docker and Compose versions, CPU architecture.
+      placeholder: |
+        Ubuntu 24.04, kernel 6.8, x86_64
+        Docker 27.3.1, Compose v2.29
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true

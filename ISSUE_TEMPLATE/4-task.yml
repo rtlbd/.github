@@ -1,0 +1,29 @@
+name: Task
+description: Planned work such as maintenance, ops work or a follow-up.
+title: "[Task]: "
+labels: ["task"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What needs to be done and why.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      description: The task is done when all of these are checked.
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+
+  - type: textarea
+    id: related-issues
+    attributes:
+      label: Related issues
+      description: Links or references, e.g. `#123`, `rtlbd/other-repo#45`.

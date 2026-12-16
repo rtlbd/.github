@@ -1,0 +1,66 @@
+name: Incident
+description: A production outage or degradation. Open early, update as you go.
+title: "[Incident]: "
+labels: ["incident", "priority:high"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Open this as soon as you suspect an incident. You can fill in details later.
+        Use UTC for all times. Don't paste secrets, customer data or end-user IP addresses.
+
+  - type: textarea
+    id: affected-services
+    attributes:
+      label: Affected services
+      description: Every service that is down or degraded, one per line.
+    validations:
+      required: true
+
+  - type: textarea
+    id: affected-servers
+    attributes:
+      label: Affected servers / regions
+      description: Hostnames, VPS providers or regions, one per line.
+      placeholder: |
+        vps-sg-01 (Singapore)
+        all edge nodes
+    validations:
+      required: true
+
+  - type: input
+    id: start-time
+    attributes:
+      label: Start time (UTC)
+      placeholder: "2026-01-31 14:05 UTC"
+    validations:
+      required: true
+
+  - type: textarea
+    id: user-impact
+    attributes:
+      label: User impact
+      description: Who is affected and how? Rough share of users/requests, which features fail.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      description: Edit the issue to update this as the incident progresses.
+      options:
+        - investigating
+        - mitigated
+        - resolved
+    validations:
+      required: true
+
+  - type: textarea
+    id: timeline
+    attributes:
+      label: Timeline
+      description: "Key events in UTC: detection, actions taken, mitigation, resolution."
+      value: |
+        - HH:MM UTC: detected
+        - HH:MM UTC:
