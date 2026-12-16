@@ -18,7 +18,6 @@ Blank issues are turned off.
 | [Task](ISSUE_TEMPLATE/4-task.yml) | `[Task]: ` | `task` |
 
 The number at the start of each file name sets the order in the "New issue" list.
-[`config.yml`](ISSUE_TEMPLATE/config.yml) still has a placeholder contact URL.
 
 ## Pull request templates
 
@@ -29,10 +28,6 @@ The hotfix and release templates are picked with the `template` query parameter 
 https://github.com/rtlbd/<repo>/compare/main...<branch>?quick_pull=1&template=hotfix.md
 https://github.com/rtlbd/<repo>/compare/main...<branch>?quick_pull=1&template=release.md
 ```
-
-GitHub documents `PULL_REQUEST_TEMPLATE/` for a repository's own templates. It has not been confirmed
-that `?template=` finds the copies in this repository. If it doesn't, copy `PULL_REQUEST_TEMPLATE/` into
-the repositories that need it.
 
 ## Labels
 
@@ -70,9 +65,3 @@ gh repo list rtlbd --limit 1000 --no-archived --source --json name --jq '.[].nam
 ## Organization profile
 
 [`profile/README.md`](profile/README.md) is shown on https://github.com/rtlbd.
-
-## Privacy
-
-This repository is public. Don't commit private repository names, hostnames or secrets. The issue forms
-use free-text service fields for this reason, and `sync-labels.sh` reads the repository list at run time.
-`repos.local.txt` is ignored by git if you want a local list for `--repos-file`.
