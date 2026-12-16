@@ -11,11 +11,4 @@ on Linux servers that we manage ourselves.
 Open issues with one of the forms (bug, feature, incident or task). Changes go through pull requests.
 The templates and labels are in [rtlbd/.github](https://github.com/rtlbd/.github).
 
-<!-- TODO: add contact details, then uncomment.
-## Contact
-
-- Website:
-- Email:
--->
-
 Maintained by [@zamibd](https://github.com/zamibd).
