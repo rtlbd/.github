@@ -1,6 +1,1 @@
 blank_issues_enabled: false
-contact_links:
-  # TODO: replace the placeholder URL with your real support / contact page.
-  - name: Questions & support
-    url: https://example.com/support
-    about: For questions or help that are not bugs, feature requests, incidents or tasks.
