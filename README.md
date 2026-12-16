@@ -70,9 +70,3 @@ gh repo list rtlbd --limit 1000 --no-archived --source --json name --jq '.[].nam
 ## Organization profile
 
 [`profile/README.md`](profile/README.md) is shown on https://github.com/rtlbd.
-
-## Privacy
-
-This repository is public. Don't commit private repository names, hostnames or secrets. The issue forms
-use free-text service fields for this reason, and `sync-labels.sh` reads the repository list at run time.
-`repos.local.txt` is ignored by git if you want a local list for `--repos-file`.
